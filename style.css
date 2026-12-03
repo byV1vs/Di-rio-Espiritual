@@ -1,0 +1,473 @@
+/* Variáveis de Cores Litúrgicas */
+:root {
+    --bg-pagina: #f7f8f6;
+    --bg-card: #ffffff;
+    --texto-principal: #1e2421;
+    --texto-suave: #5a6560;
+    --borda: #e2e6e3;
+    --sombra: 0 4px 16px rgba(0, 0, 0, 0.05);
+
+    /* Tema Padrão: Verde (Tempo Comum) */
+    --cor-primaria: #2e6f40;
+    --cor-primaria-escura: #1f4e2c;
+    --cor-suave: #e8f3eb;
+    --cor-destaque: #3d8b53;
+}
+
+/* Tema Roxo (Advento e Quaresma) */
+[data-tema="roxo"] {
+    --bg-pagina: #f8f6fa;
+    --cor-primaria: #5b2c6f;
+    --cor-primaria-escura: #411d50;
+    --cor-suave: #f2eaf6;
+    --cor-destaque: #763b8f;
+}
+
+/* Tema Branco / Dourado (Natal, Páscoa e Festas) */
+[data-tema="branco"] {
+    --bg-pagina: #fcfbf7;
+    --cor-primaria: #b5892e;
+    --cor-primaria-escura: #8c681f;
+    --cor-suave: #fbf6e9;
+    --cor-destaque: #cfa03c;
+}
+
+/* Tema Vermelho (Pentecostes, Paixão e Mártires) */
+[data-tema="vermelho"] {
+    --bg-pagina: #faf6f6;
+    --cor-primaria: #9e2a2b;
+    --cor-primaria-escura: #751c1d;
+    --cor-suave: #f8e9e9;
+    --cor-destaque: #b83536;
+}
+
+/* Tema Rosa (Domingos Gaudete e Laetare) */
+[data-tema="rosa"] {
+    --bg-pagina: #fbf7f8;
+    --cor-primaria: #b85d79;
+    --cor-primaria-escura: #8f425a;
+    --cor-suave: #f8ecf0;
+    --cor-destaque: #cc6e8b;
+}
+
+/* Reset e Tipografia */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-pagina);
+    color: var(--texto-principal);
+    line-height: 1.6;
+    transition: background-color 0.3s ease;
+}
+
+h1, h2, h3, blockquote {
+    font-family: 'Lora', serif;
+}
+
+.container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Cabeçalho */
+.cabecalho {
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+    padding: 20px 0;
+    transition: background-color 0.3s ease;
+}
+
+.cabecalho-conteudo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo-img {
+    width: 48px;
+    height: 48px;
+    display: block;
+}
+
+.logo-area h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.logo-area p {
+    font-size: 0.85rem;
+    opacity: 0.92;
+    text-transform: capitalize;
+}
+
+.seletor-liturgico {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.16);
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+.seletor-liturgico label {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.seletor-liturgico select {
+    background: #ffffff;
+    color: #1e2421;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Navegação */
+.navegacao {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--borda);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.navegacao .container {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.aba-btn {
+    background: transparent;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.aba-btn:hover {
+    background: var(--cor-suave);
+    color: var(--cor-primaria);
+}
+
+.aba-btn.ativo {
+    background: var(--cor-primaria);
+    color: #ffffff;
+}
+
+/* Principal & Cards */
+.principal {
+    padding: 28px 20px 48px;
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--sombra);
+    margin-bottom: 24px;
+}
+
+.etiqueta {
+    display: inline-block;
+    background: var(--cor-suave);
+    color: var(--cor-primaria);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+/* Versículo Destaque */
+.versiculo-destaque {
+    text-align: center;
+    border-top: 4px solid var(--cor-primaria);
+}
+
+.versiculo-destaque blockquote {
+    font-size: 1.35rem;
+    font-style: italic;
+    color: var(--texto-principal);
+    max-width: 720px;
+    margin: 0 auto 10px;
+}
+
+.versiculo-destaque cite {
+    display: block;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--cor-primaria);
+    margin-bottom: 16px;
+}
+
+/* Abas */
+.conteudo-aba {
+    display: none;
+}
+
+.conteudo-aba.ativo {
+    display: block;
+    animation: surgir 0.3s ease;
+}
+
+@keyframes surgir {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Grid Diário */
+.grid-diario {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.campo {
+    margin-bottom: 16px;
+}
+
+.campo label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.campo input,
+.campo textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+}
+
+/* Botões */
+.btn-primario {
+    background: var(--cor-primaria);
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+.btn-primario:hover {
+    background: var(--cor-primaria-escura);
+}
+
+.btn-secundario {
+    background: var(--cor-suave);
+    color: var(--cor-primaria);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-secundario:hover {
+    opacity: 0.85;
+}
+
+/* Lista de Notas */
+.cabecalho-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 10px;
+}
+
+.aviso-local {
+    font-size: 0.82rem;
+    color: var(--texto-suave);
+    margin-bottom: 16px;
+}
+
+.lista-notas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 440px;
+    overflow-y: auto;
+}
+
+.nota-item {
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--cor-primaria);
+    border-radius: 8px;
+    padding: 14px;
+    background: #fcfdfc;
+}
+
+.nota-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.nota-topo h3 {
+    font-size: 1.05rem;
+}
+
+.nota-data {
+    font-size: 0.78rem;
+    color: var(--texto-suave);
+}
+
+.nota-texto {
+    font-size: 0.92rem;
+    white-space: pre-line;
+    margin-bottom: 10px;
+}
+
+.btn-excluir {
+    background: none;
+    border: none;
+    color: #b83536;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Homilia */
+.subtitulo {
+    color: var(--cor-primaria);
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.texto-leitura p {
+    margin-bottom: 14px;
+    font-size: 1.02rem;
+}
+
+/* Orações */
+.grid-oracoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+}
+
+.oracao-card h3 {
+    color: var(--cor-primaria);
+    margin-bottom: 10px;
+}
+
+.oracao-card p {
+    font-family: 'Lora', serif;
+    font-size: 0.98rem;
+    white-space: pre-line;
+}
+
+/* Notícias do Vaticano */
+.lista-noticias {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.noticia-item {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.noticia-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.noticia-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+}
+
+.noticia-item a {
+    color: var(--texto-principal);
+    text-decoration: none;
+}
+
+.noticia-item a:hover {
+    color: var(--cor-primaria);
+    text-decoration: underline;
+}
+
+.noticia-meta {
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+    margin-bottom: 6px;
+}
+
+/* Rodapé */
+.rodape {
+    text-align: center;
+    padding: 20px;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--borda);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .grid-diario {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecalho-conteudo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .versiculo-destaque blockquote {
+        font-size: 1.15rem;
+    }
+}
